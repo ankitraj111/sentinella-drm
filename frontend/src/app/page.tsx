@@ -23,7 +23,7 @@ import { ThemeToggle } from "@/components/ThemeToggle";
 import { loadStoredOperator, type OperatorSession } from "@/lib/auth";
 import type { DashboardOverview } from "@/types/sentinella";
 
-const API_BASE = process.env.NEXT_PUBLIC_API_BASE || "http://127.0.0.1:8080";
+const API_BASE = process.env.NEXT_PUBLIC_API_BASE ?? "";
 
 const SWIFT_SNIPPET = `import SentinellaClient
 

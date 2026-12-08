@@ -19,7 +19,7 @@ import { Badge } from "@/components/ui/badge";
 import { ThemeToggle } from "@/components/ThemeToggle";
 import { saveStoredOperator } from "@/lib/auth";
 
-const API_BASE = process.env.NEXT_PUBLIC_API_BASE || "http://127.0.0.1:8080";
+const API_BASE = process.env.NEXT_PUBLIC_API_BASE ?? "";
 
 export default function SentinellaLoginPage() {
   const router = useRouter();
