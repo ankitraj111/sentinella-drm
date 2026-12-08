@@ -23,7 +23,7 @@ const API_BASE = process.env.NEXT_PUBLIC_API_BASE ?? "";
 
 export default function SentinellaLoginPage() {
   const router = useRouter();
-  const [email, setEmail] = useState("secops@sentinella.apple");
+  const [email, setEmail] = useState("secops@sentinella.dev");
   const [password, setPassword] = useState("Sentinella!2026");
   const [showPassword, setShowPassword] = useState(false);
   const [loading, setLoading] = useState(false);
@@ -159,12 +159,12 @@ export default function SentinellaLoginPage() {
             <button
               type="button"
               onClick={() => {
-                setEmail("secops@sentinella.apple");
+                setEmail("secops@sentinella.dev");
                 setPassword("Sentinella!2026");
                 setError(null);
               }}
               className={`rounded-2xl border p-3 text-left transition cursor-pointer ${
-                email === "secops@sentinella.apple"
+                email === "secops@sentinella.dev"
                   ? "border-sky-500/50 bg-sky-500/15"
                   : "border-slate-200 bg-white hover:bg-slate-50 dark:border-white/10 dark:bg-white/[0.02] dark:hover:bg-white/[0.05]"
               }`}
@@ -174,19 +174,19 @@ export default function SentinellaLoginPage() {
                 <Badge variant="info">Full Access</Badge>
               </div>
               <div className="mt-1 font-mono text-[10px] text-slate-500 dark:text-slate-400 truncate">
-                secops@sentinella.apple
+                secops@sentinella.dev
               </div>
             </button>
 
             <button
               type="button"
               onClick={() => {
-                setEmail("auditor@sentinella.apple");
+                setEmail("auditor@sentinella.dev");
                 setPassword("Auditor!2026");
                 setError(null);
               }}
               className={`rounded-2xl border p-3 text-left transition cursor-pointer ${
-                email === "auditor@sentinella.apple"
+                email === "auditor@sentinella.dev"
                   ? "border-amber-500/50 bg-amber-500/15"
                   : "border-slate-200 bg-white hover:bg-slate-50 dark:border-white/10 dark:bg-white/[0.02] dark:hover:bg-white/[0.05]"
               }`}
@@ -196,7 +196,7 @@ export default function SentinellaLoginPage() {
                 <Badge variant="warning">Read Only</Badge>
               </div>
               <div className="mt-1 font-mono text-[10px] text-slate-500 dark:text-slate-400 truncate">
-                auditor@sentinella.apple
+                auditor@sentinella.dev
               </div>
             </button>
           </div>

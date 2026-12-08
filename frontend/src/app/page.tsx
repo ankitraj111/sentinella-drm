@@ -6,7 +6,6 @@ import { motion } from "framer-motion";
 import {
   Activity,
   ArrowRight,
-  CheckCircle2,
   Code2,
   Database,
   Fingerprint,
@@ -28,7 +27,7 @@ const API_BASE = process.env.NEXT_PUBLIC_API_BASE ?? "";
 const SWIFT_SNIPPET = `import SentinellaClient
 
 let client = SentinellaClient(config: .init(
-    baseURL: URL(string: "https://edge.sentinella.apple")!,
+    baseURL: URL(string: "https://drm.sentinella.dev")!,
     deviceId: "iphone-17-pro-001",
     certSerial: "91D03DD29D5274D7",
     masterSeed: vaultSeed
@@ -36,17 +35,17 @@ let client = SentinellaClient(config: .init(
 
 // Derives HKDF-SHA256 key + signs canonical payload
 let ckc = try await client.requestFairPlayLicense(
-    contentId: "apple-vision-spatial-demo",
+    contentId: "spatial-hdr-stream-01",
     spcData: fairPlaySpcPayload
 )`;
 
-const CURL_SNIPPET = `curl -X POST https://edge.sentinella.apple:8443/api/v1/drm/license \\
+const CURL_SNIPPET = `curl -X POST https://drm.sentinella.dev:8443/api/v1/drm/license \\
   --cert iphone-17-pro-001.crt --key iphone-17-pro-001.key \\
   -H "X-Device-Id: iphone-17-pro-001" \\
   -H "X-Timestamp: 1796653532" \\
   -H "X-Nonce: 8a1f-44c0-9b3e" \\
   -H "X-Signature: $HMAC_SHA256_HEX" \\
-  -d '{"contentId":"apple-vision-spatial-demo","drmScheme":"FAIRPLAY_FPS"}'`;
+  -d '{"contentId":"spatial-hdr-stream-01","drmScheme":"FAIRPLAY_FPS"}'`;
 
 const STACK_LOGOS = [
   "Apple FairPlay FPS",
@@ -74,7 +73,6 @@ export default function SentinellaLandingPage() {
   const [overview, setOverview] = useState<DashboardOverview | null>(null);
   const [operator, setOperator] = useState<OperatorSession | null>(null);
   const [codeTab, setCodeTab] = useState<"swift" | "curl">("swift");
-  const [billing, setBilling] = useState<"monthly" | "annual">("annual");
   const [demoResult, setDemoResult] = useState<{
     scenario: string;
     status: number;
@@ -154,8 +152,7 @@ export default function SentinellaLandingPage() {
           <nav className="hidden items-center gap-7 text-xs font-medium text-slate-600 dark:text-slate-400 md:flex">
             <a href="#playground" className="hover:text-slate-950 dark:hover:text-white transition">Live Playground</a>
             <a href="#bento" className="hover:text-slate-950 dark:hover:text-white transition">Architecture</a>
-            <a href="#apple" className="hover:text-slate-950 dark:hover:text-white transition">Apple SDK</a>
-            <a href="#pricing" className="hover:text-slate-950 dark:hover:text-white transition">Deployment</a>
+            <a href="#apple" className="hover:text-slate-950 dark:hover:text-white transition">Swift SDK</a>
           </nav>
 
           <div className="flex items-center gap-2">
@@ -405,7 +402,7 @@ export default function SentinellaLandingPage() {
             <div>
               <Badge variant="info">Enterprise Bento</Badge>
               <h2 className="mt-2 text-2xl font-semibold tracking-tight text-slate-900 dark:text-white sm:text-3xl">
-                Built like an Apple security control plane.
+                Built as a zero-trust DRM security control plane.
               </h2>
             </div>
             <Link href="/console" className="text-xs font-medium text-sky-600 dark:text-sky-400 hover:underline">
@@ -489,106 +486,6 @@ export default function SentinellaLandingPage() {
           </div>
         </section>
 
-        {/* Deployment & Pricing */}
-        <section id="pricing" className="mt-20 space-y-6">
-          <div className="flex flex-col items-center text-center gap-3">
-            <Badge variant="neutral">Deployment Tiers</Badge>
-            <h2 className="text-2xl font-semibold text-slate-900 dark:text-white sm:text-3xl">
-              Scale from Dev Sandbox to Sovereign HSM
-            </h2>
-            <div className="mt-1 inline-flex rounded-full border border-slate-200 bg-slate-100 p-1 text-xs dark:border-white/10 dark:bg-white/[0.03]">
-              <button
-                onClick={() => setBilling("monthly")}
-                className={`rounded-full px-3.5 py-1 font-medium transition cursor-pointer ${
-                  billing === "monthly"
-                    ? "bg-slate-900 text-white dark:bg-white dark:text-slate-950"
-                    : "text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white"
-                }`}
-              >
-                Monthly
-              </button>
-              <button
-                onClick={() => setBilling("annual")}
-                className={`rounded-full px-3.5 py-1 font-medium transition cursor-pointer ${
-                  billing === "annual"
-                    ? "bg-slate-900 text-white dark:bg-white dark:text-slate-950"
-                    : "text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white"
-                }`}
-              >
-                Annual (Save 20%)
-              </button>
-            </div>
-          </div>
-
-          <div className="grid grid-cols-1 gap-4 lg:grid-cols-3">
-            {[
-              {
-                name: "Cloud Edge",
-                price: billing === "annual" ? "$390" : "$490",
-                cadence: "/mo",
-                desc: "Envoy mTLS + FairPlay KSM for streaming & spatial video startups.",
-                bullets: ["5M FairPlay grants / month", "Redis Lua replay protection", "Real-time SSE threat feed"],
-                featured: false,
-              },
-              {
-                name: "Apple Enterprise VPC",
-                price: billing === "annual" ? "$1,920" : "$2,400",
-                cadence: "/mo",
-                desc: "Dedicated Cassandra cluster, Vault Transit HSM & 99.995% SLA.",
-                bullets: ["Unlimited Secure Enclave devices", "Kafka + Cassandra audit cluster", "Sub-2ms p99 license issuance"],
-                featured: true,
-              },
-              {
-                name: "Air-Gapped Sovereign",
-                price: "Custom",
-                cadence: "",
-                desc: "On-prem FIPS 140-3 Level 3 HSM deployment for studios & OEMs.",
-                bullets: ["Dedicated HSM root ceremony", "Custom FairPlay ASK wrapping", "24/7 SecOps engineering support"],
-                featured: false,
-              },
-            ].map((tier) => (
-              <div
-                key={tier.name}
-                className={`flex flex-col justify-between rounded-3xl border p-6 ${
-                  tier.featured
-                    ? "border-sky-500/45 bg-gradient-to-b from-sky-500/10 to-white shadow-xl dark:to-[#090D16] dark:shadow-2xl dark:shadow-sky-950/40"
-                    : "border-slate-200 bg-white shadow-sm dark:border-white/[0.08] dark:bg-[#090D16]"
-                }`}
-              >
-                <div>
-                  <div className="flex items-center justify-between">
-                    <h3 className="text-base font-semibold text-slate-900 dark:text-white">{tier.name}</h3>
-                    {tier.featured && <Badge variant="info">Most Popular</Badge>}
-                  </div>
-                  <div className="mt-3 flex items-baseline gap-1">
-                    <span className="font-mono text-3xl font-semibold text-slate-900 dark:text-white">{tier.price}</span>
-                    <span className="text-xs text-slate-500 dark:text-slate-400">{tier.cadence}</span>
-                  </div>
-                  <p className="mt-2 text-xs text-slate-600 dark:text-slate-400 leading-relaxed">{tier.desc}</p>
-                  <ul className="mt-5 space-y-2 text-xs text-slate-700 dark:text-slate-300">
-                    {tier.bullets.map((b) => (
-                      <li key={b} className="flex items-center gap-2">
-                        <CheckCircle2 className="h-3.5 w-3.5 text-emerald-500 dark:text-emerald-400 shrink-0" />
-                        {b}
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-
-                <Link
-                  href="/console"
-                  className={`mt-6 inline-flex items-center justify-center gap-1.5 rounded-xl py-2.5 text-xs font-semibold transition ${
-                    tier.featured
-                      ? "bg-sky-500 text-white dark:text-slate-950 hover:bg-sky-600 dark:hover:bg-sky-400"
-                      : "border border-slate-200 bg-slate-50 text-slate-900 hover:bg-slate-100 dark:border-white/10 dark:bg-white/[0.04] dark:text-slate-100 dark:hover:bg-white/[0.08]"
-                  }`}
-                >
-                  Launch Console <ArrowRight className="h-3.5 w-3.5" />
-                </Link>
-              </div>
-            ))}
-          </div>
-        </section>
       </main>
     </div>
   );

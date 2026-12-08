@@ -6,7 +6,10 @@ export async function POST(req: Request) {
   const email = (body.email || "").trim().toLowerCase();
   const password = body.password || "";
 
-  if (email === "secops@sentinella.apple" && password === "Sentinella!2026") {
+  if (
+    (email === "secops@sentinella.dev" || email === "secops@sentinella.apple") &&
+    password === "Sentinella!2026"
+  ) {
     return NextResponse.json({
       token: issueJwt(email, "SECOPS_ADMIN"),
       email,
@@ -14,7 +17,10 @@ export async function POST(req: Request) {
       expiresInSeconds: 3600,
     });
   }
-  if (email === "auditor@sentinella.apple" && password === "Auditor!2026") {
+  if (
+    (email === "auditor@sentinella.dev" || email === "auditor@sentinella.apple") &&
+    password === "Auditor!2026"
+  ) {
     return NextResponse.json({
       token: issueJwt(email, "AUDITOR"),
       email,

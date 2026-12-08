@@ -19,7 +19,7 @@ export function AuthModal({
   onClose: () => void;
   onLogin: (email: string, password: string) => Promise<boolean>;
 }) {
-  const [email, setEmail] = useState("secops@sentinella.apple");
+  const [email, setEmail] = useState("secops@sentinella.dev");
   const [password, setPassword] = useState("Sentinella!2026");
   const [error, setError] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
@@ -33,7 +33,7 @@ export function AuthModal({
     if (ok) {
       onClose();
     } else {
-      setError("Invalid credentials. Use secops@sentinella.apple / Sentinella!2026.");
+      setError("Invalid credentials. Use secops@sentinella.dev / Sentinella!2026.");
     }
   }
 
@@ -103,7 +103,7 @@ export function AuthModal({
                   <button
                     type="button"
                     onClick={() => {
-                      setEmail("secops@sentinella.apple");
+                      setEmail("secops@sentinella.dev");
                       setPassword("Sentinella!2026");
                     }}
                     className="text-sky-600 dark:text-sky-400 hover:underline cursor-pointer"
@@ -113,7 +113,7 @@ export function AuthModal({
                   <button
                     type="button"
                     onClick={() => {
-                      setEmail("auditor@sentinella.apple");
+                      setEmail("auditor@sentinella.dev");
                       setPassword("Auditor!2026");
                     }}
                     className="text-amber-600 dark:text-amber-400 hover:underline cursor-pointer"

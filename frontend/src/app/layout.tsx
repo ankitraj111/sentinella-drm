@@ -13,7 +13,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Sentinella DRM — Apple-Grade Security Operations Center",
+  title: "Sentinella DRM — Zero-Trust FairPlay & Media Security Platform",
   description:
     "Real-time FairPlay KSM, X.509 mTLS, HMAC-SHA256, and Redis/Cassandra DRM Threat Telemetry Dashboard",
 };

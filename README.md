@@ -68,8 +68,8 @@ cd clients/apple-swift && swift test
 ```
 
 ### Demo Operator Credentials
-- **SecOps Admin (Full Control -> `/console`):** `secops@sentinella.apple` / `Sentinella!2026`
-- **SOC Auditor (Read-Only -> `/auditor`):** `auditor@sentinella.apple` / `Auditor!2026`
+- **SecOps Admin (Full Control -> `/console`):** `secops@sentinella.dev` / `Sentinella!2026`
+- **SOC Auditor (Read-Only -> `/auditor`):** `auditor@sentinella.dev` / `Auditor!2026`
 
 ### Distributed Production Mode (Docker Compose)
 ```bash

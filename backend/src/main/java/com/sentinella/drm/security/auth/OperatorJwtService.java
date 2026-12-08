@@ -33,10 +33,12 @@ public class OperatorJwtService {
     }
 
     public Optional<OperatorPrincipal> authenticateCredentials(String email, String password) {
-        if ("secops@sentinella.apple".equalsIgnoreCase(email) && "Sentinella!2026".equals(password)) {
+        if (("secops@sentinella.dev".equalsIgnoreCase(email) || "secops@sentinella.apple".equalsIgnoreCase(email))
+                && "Sentinella!2026".equals(password)) {
             return Optional.of(new OperatorPrincipal(email.toLowerCase(), "SECOPS_ADMIN"));
         }
-        if ("auditor@sentinella.apple".equalsIgnoreCase(email) && "Auditor!2026".equals(password)) {
+        if (("auditor@sentinella.dev".equalsIgnoreCase(email) || "auditor@sentinella.apple".equalsIgnoreCase(email))
+                && "Auditor!2026".equals(password)) {
             return Optional.of(new OperatorPrincipal(email.toLowerCase(), "AUDITOR"));
         }
         return Optional.empty();
