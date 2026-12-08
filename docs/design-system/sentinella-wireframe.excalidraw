@@ -1,0 +1,156 @@
+{
+  "type": "excalidraw",
+  "version": 2,
+  "source": "https://excalidraw.com",
+  "elements": [
+    {
+      "id": "frame-landing",
+      "type": "rectangle",
+      "x": 60,
+      "y": 60,
+      "width": 500,
+      "height": 420,
+      "strokeColor": "#38bdf8",
+      "backgroundColor": "#0c1018",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "roundness": { "type": 3 }
+    },
+    {
+      "id": "txt-landing",
+      "type": "text",
+      "x": 90,
+      "y": 84,
+      "width": 440,
+      "height": 60,
+      "text": "Sentinella DRM — Startup Product Showcase (/)\nHero + Live Telemetry Preview + FairPlay KSM Benchmarks",
+      "fontSize": 18,
+      "strokeColor": "#f8fafc"
+    },
+    {
+      "id": "cta-console",
+      "type": "rectangle",
+      "x": 90,
+      "y": 170,
+      "width": 220,
+      "height": 44,
+      "strokeColor": "#34d399",
+      "backgroundColor": "#064e3b",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "roundness": { "type": 3 }
+    },
+    {
+      "id": "txt-cta",
+      "type": "text",
+      "x": 110,
+      "y": 182,
+      "width": 180,
+      "height": 24,
+      "text": "Launch Live SOC Console ->",
+      "fontSize": 14,
+      "strokeColor": "#ecfdf5"
+    },
+    {
+      "id": "arrow-flow",
+      "type": "arrow",
+      "x": 570,
+      "y": 240,
+      "width": 110,
+      "height": 0,
+      "strokeColor": "#38bdf8",
+      "strokeWidth": 2,
+      "points": [[0, 0], [110, 0]],
+      "endArrowhead": "arrow"
+    },
+    {
+      "id": "frame-console",
+      "type": "rectangle",
+      "x": 690,
+      "y": 60,
+      "width": 600,
+      "height": 420,
+      "strokeColor": "#818cf8",
+      "backgroundColor": "#0c1018",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "roundness": { "type": 3 }
+    },
+    {
+      "id": "txt-console",
+      "type": "text",
+      "x": 720,
+      "y": 84,
+      "width": 540,
+      "height": 60,
+      "text": "Live Security Operations Center (/console)\nCommand Center | Attack Lab | Device Vault | Architecture | Cmd+K",
+      "fontSize": 18,
+      "strokeColor": "#f8fafc"
+    },
+    {
+      "id": "kpi-row",
+      "type": "rectangle",
+      "x": 720,
+      "y": 155,
+      "width": 540,
+      "height": 70,
+      "strokeColor": "#475569",
+      "backgroundColor": "#06080d",
+      "fillStyle": "solid",
+      "strokeWidth": 1,
+      "roundness": { "type": 3 }
+    },
+    {
+      "id": "txt-kpi",
+      "type": "text",
+      "x": 740,
+      "y": 178,
+      "width": 500,
+      "height": 24,
+      "text": "Tremor KPI Sparklines: Grants | Threats Blocked | p99 ms | Apple Devices",
+      "fontSize": 13,
+      "strokeColor": "#94a3b8"
+    },
+    {
+      "id": "charts-box",
+      "type": "rectangle",
+      "x": 720,
+      "y": 240,
+      "width": 350,
+      "height": 120,
+      "strokeColor": "#38bdf8",
+      "backgroundColor": "#06080d",
+      "fillStyle": "solid",
+      "strokeWidth": 1,
+      "roundness": { "type": 3 }
+    },
+    {
+      "id": "drawer-box",
+      "type": "rectangle",
+      "x": 1085,
+      "y": 240,
+      "width": 175,
+      "height": 215,
+      "strokeColor": "#f43f5e",
+      "backgroundColor": "#160b14",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "roundness": { "type": 3 }
+    },
+    {
+      "id": "txt-drawer",
+      "type": "text",
+      "x": 1100,
+      "y": 265,
+      "width": 145,
+      "height": 120,
+      "text": "Forensic Slide-Over\nInspector Drawer\n\n5-Stage Trace +\nX.509 CRL Revoke",
+      "fontSize": 13,
+      "strokeColor": "#fecdd3"
+    }
+  ],
+  "appState": {
+    "viewBackgroundColor": "#05070c"
+  },
+  "files": {}
+}

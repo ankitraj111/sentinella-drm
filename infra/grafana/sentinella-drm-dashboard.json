@@ -1,0 +1,46 @@
+{
+  "title": "Sentinella DRM — Production Observability",
+  "uid": "sentinella-drm-prom",
+  "schemaVersion": 39,
+  "tags": ["sentinella", "drm", "fairplay", "security"],
+  "time": { "from": "now-1h", "to": "now" },
+  "refresh": "5s",
+  "panels": [
+    {
+      "id": 1,
+      "type": "stat",
+      "title": "FairPlay Licenses Granted / sec",
+      "gridPos": { "h": 6, "w": 8, "x": 0, "y": 0 },
+      "targets": [
+        {
+          "expr": "rate(sentinella_licenses_granted_total[1m])",
+          "legendFormat": "Grants/sec"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "type": "timeseries",
+      "title": "Blocked Threats by Attack Vector",
+      "gridPos": { "h": 6, "w": 8, "x": 8, "y": 0 },
+      "targets": [
+        {
+          "expr": "sum by (threatType) (rate(sentinella_threats_blocked_total[1m]))",
+          "legendFormat": "{{threatType}}"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "type": "timeseries",
+      "title": "5-Stage Filter Latency (p99 ms)",
+      "gridPos": { "h": 6, "w": 8, "x": 16, "y": 0 },
+      "targets": [
+        {
+          "expr": "histogram_quantile(0.99, sum(rate(sentinella_filter_latency_seconds_bucket[1m])) by (le)) * 1000",
+          "legendFormat": "p99 Latency (ms)"
+        }
+      ]
+    }
+  ]
+}

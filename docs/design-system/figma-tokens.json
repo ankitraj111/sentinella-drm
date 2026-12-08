@@ -1,0 +1,41 @@
+{
+  "$schema": "https://tr.designtokens.org/format/",
+  "sentinella": {
+    "color": {
+      "bg": {
+        "canvas": { "$value": "#05070C", "$type": "color" },
+        "surface": { "$value": "#0C1018", "$type": "color" },
+        "elevated": { "$value": "#0B1120", "$type": "color" },
+        "glass": { "$value": "rgba(12, 16, 24, 0.80)", "$type": "color" }
+      },
+      "border": {
+        "hairline": { "$value": "rgba(255, 255, 255, 0.08)", "$type": "color" },
+        "focus": { "$value": "rgba(56, 189, 248, 0.45)", "$type": "color" }
+      },
+      "text": {
+        "primary": { "$value": "#F8FAFC", "$type": "color" },
+        "secondary": { "$value": "#94A3B8", "$type": "color" },
+        "muted": { "$value": "#64748B", "$type": "color" }
+      },
+      "brand": {
+        "sky": { "$value": "#38BDF8", "$type": "color" },
+        "indigo": { "$value": "#818CF8", "$type": "color" }
+      },
+      "semantic": {
+        "granted": { "$value": "#34D399", "$type": "color" },
+        "blocked": { "$value": "#F43F5E", "$type": "color" },
+        "warning": { "$value": "#FBBF24", "$type": "color" },
+        "vault": { "$value": "#C084FC", "$type": "color" }
+      }
+    },
+    "typography": {
+      "fontSans": { "$value": "Geist, -apple-system, BlinkMacSystemFont, sans-serif", "$type": "fontFamily" },
+      "fontMono": { "$value": "Geist Mono, SFMono-Regular, monospace", "$type": "fontFamily" }
+    },
+    "radius": {
+      "card": { "$value": "16px", "$type": "dimension" },
+      "pill": { "$value": "9999px", "$type": "dimension" },
+      "control": { "$value": "12px", "$type": "dimension" }
+    }
+  }
+}

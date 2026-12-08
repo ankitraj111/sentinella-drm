@@ -1,0 +1,52 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme inline {
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+:root {
+  --background: #f8fafc;
+  --foreground: #0f172a;
+  --grid-line: rgba(15, 23, 42, 0.045);
+  --aurora-top: rgba(14, 165, 233, 0.14);
+  --aurora-right: rgba(99, 102, 241, 0.1);
+}
+
+.dark {
+  --background: #05070c;
+  --foreground: #f1f5f9;
+  --grid-line: rgba(255, 255, 255, 0.018);
+  --aurora-top: rgba(56, 189, 248, 0.12);
+  --aurora-right: rgba(129, 140, 248, 0.08);
+}
+
+body {
+  background-color: var(--background);
+  background-image:
+    radial-gradient(ellipse 80% 50% at 50% -15%, var(--aurora-top), transparent),
+    radial-gradient(ellipse 50% 40% at 90% 10%, var(--aurora-right), transparent),
+    linear-gradient(var(--grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 48px 48px, 48px 48px;
+  color: var(--foreground);
+  font-family: var(--font-geist-sans), -apple-system, BlinkMacSystemFont, sans-serif;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: rgba(148, 163, 184, 0.15);
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(100, 116, 139, 0.35);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(100, 116, 139, 0.55);
+}

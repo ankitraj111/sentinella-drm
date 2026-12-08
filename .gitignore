@@ -1,0 +1,25 @@
+# OS & Editor
+.DS_Store
+.idea/
+.vscode/
+*.iml
+
+# Java / Maven
+backend/target/
+backend/.mvn/wrapper/maven-wrapper.jar
+
+# Node / Next.js
+frontend/node_modules/
+frontend/.next/
+frontend/out/
+frontend/.env*.local
+
+# Apple Swift Package
+clients/apple-swift/.build/
+clients/apple-swift/.swiftpm/
+
+# Generated PKI Private Keys & Certs (regenerate via ./infra/certs/generate-pki.sh)
+infra/certs/generated/
+
+# Logs
+*.log
