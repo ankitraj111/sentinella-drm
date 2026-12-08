@@ -101,7 +101,7 @@ function initCloudState(): CloudState {
         severity: "INFO",
         endpoint: "/api/v1/drm/license",
         latencyMs: 1.42,
-        message: "FairPlay FPS CKC issued via Secure Enclave mTLS",
+        message: "FairPlay-style CKC issued via simulated mTLS demo",
         metadata: { contentId: "apple-tv-keynote-4k-hdr", cipher: "AES-256-GCM" },
       },
     ],

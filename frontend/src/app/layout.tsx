@@ -13,9 +13,9 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Sentinella DRM — Zero-Trust FairPlay & Media Security Platform",
+  title: "Sentinella DRM — Zero-Trust FairPlay-Style & Media Security Platform",
   description:
-    "Real-time FairPlay KSM, X.509 mTLS, HMAC-SHA256, and Redis/Cassandra DRM Threat Telemetry Dashboard",
+    "FairPlay-style license server, X.509 mTLS, HMAC-SHA256, and Redis/Cassandra DRM Threat Telemetry Dashboard (Demo)",
 };
 
 const THEME_INIT_SCRIPT = `

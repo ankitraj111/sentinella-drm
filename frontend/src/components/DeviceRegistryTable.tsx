@@ -37,9 +37,9 @@ export function DeviceRegistryTable({
             <ShieldCheck className="h-4 w-4" />
           </div>
           <div>
-            <CardTitle>Apple Device &amp; X.509 Certificate Registry (Cassandra + Redis CRL)</CardTitle>
+            <CardTitle>Device &amp; X.509 Certificate Registry (Cassandra + Redis CRL)</CardTitle>
             <p className="text-xs text-slate-500 dark:text-slate-400">
-              Click any device to inspect Secure Enclave SHA-256 fingerprint &amp; Vault KEK
+              Click any device to inspect simulated enclave SHA-256 fingerprint &amp; Vault KEK
             </p>
           </div>
         </div>
@@ -49,7 +49,7 @@ export function DeviceRegistryTable({
             onClick={onOpenEnroll}
             className="inline-flex items-center gap-1.5 rounded-xl border border-emerald-500/35 bg-emerald-500/15 px-3 py-1.5 text-xs font-semibold text-emerald-700 hover:bg-emerald-500/25 dark:text-emerald-200 transition cursor-pointer"
           >
-            <Plus className="h-3.5 w-3.5" /> Enroll Apple Device
+            <Plus className="h-3.5 w-3.5" /> Enroll Device
           </button>
         </div>
       </CardHeader>

@@ -64,7 +64,7 @@ export function TelemetryCharts({
             <div>
               <CardTitle>License Throughput vs Blocked Threats</CardTitle>
               <p className="text-xs text-slate-500 dark:text-slate-400">
-                Real-time SSE telemetry across Envoy mTLS &amp; FairPlay KSM
+                Real-time SSE telemetry across Envoy mTLS &amp; FairPlay-style license server
               </p>
             </div>
           </div>

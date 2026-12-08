@@ -80,7 +80,7 @@ export function InspectorDrawer({
             )}
             <div>
               <h2 className="text-sm font-semibold text-slate-900 dark:text-white">
-                {selectedEvent ? "Forensic Event Inspector" : "Apple Device X.509 Inspector"}
+                {selectedEvent ? "Forensic Event Inspector" : "Device X.509 Inspector"}
               </h2>
               <p className="font-mono text-[11px] text-slate-500 dark:text-slate-400">
                 {selectedEvent ? selectedEvent.eventId : selectedDevice?.deviceId}

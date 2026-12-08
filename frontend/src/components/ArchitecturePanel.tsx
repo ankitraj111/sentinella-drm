@@ -77,7 +77,7 @@ export function ArchitecturePanel() {
               <Lock className="h-5 w-5 text-emerald-600 dark:text-emerald-400" />
               <Badge variant="success">Java 21 + BouncyCastle</Badge>
             </div>
-            <div className="text-sm font-semibold text-slate-900 dark:text-white">FairPlay KSM &amp; HKDF</div>
+            <div className="text-sm font-semibold text-slate-900 dark:text-white">FairPlay-Style License &amp; HKDF</div>
             <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
               Virtual Threads process non-blocking license grants while HashiCorp Vault Transit protects master seeds.
             </p>

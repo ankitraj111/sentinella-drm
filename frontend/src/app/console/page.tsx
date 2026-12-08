@@ -344,7 +344,7 @@ export default function SentinellaConsolePage() {
     const data = await res.json();
     await fetchSnapshot();
     addToast(
-      "Apple Device Enrolled",
+      "Device Enrolled",
       `Issued X.509 serial ${data.device?.certSerial} for ${payload.deviceId}`,
       "success"
     );
@@ -404,7 +404,7 @@ export default function SentinellaConsolePage() {
   const navTabs: { id: NavTab; label: string; icon: typeof LayoutDashboard; count?: number }[] = [
     { id: "overview", label: "Command Center", icon: LayoutDashboard },
     { id: "lab", label: "Attack & Filter Lab", icon: FlaskConical, count: overview.threatsBlocked },
-    { id: "devices", label: "Apple Device Vault", icon: Smartphone, count: devices.length },
+    { id: "devices", label: "Device Vault", icon: Smartphone, count: devices.length },
     { id: "architecture", label: "Architecture", icon: Cpu },
   ];
 
@@ -427,7 +427,7 @@ export default function SentinellaConsolePage() {
                 Sentinella <span className="text-sky-600 dark:text-sky-400">SOC</span>
               </div>
               <div className="truncate font-mono text-[10px] text-slate-500 dark:text-slate-400">
-                apple-fairplay-prod
+                apple-drm-demo
               </div>
             </div>
           </Link>
@@ -734,7 +734,7 @@ export default function SentinellaConsolePage() {
                 <div className="absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-emerald-500/80 to-transparent" />
                 <CardContent className="pt-5">
                   <div className="flex items-center justify-between text-xs text-slate-500 dark:text-slate-400">
-                    <span>Apple Enclave Devices</span>
+                    <span>Enrolled Devices</span>
                     <Smartphone className="h-4 w-4 text-emerald-600 dark:text-emerald-400" />
                   </div>
                   <div className="mt-2 flex items-baseline justify-between gap-2">
@@ -822,7 +822,7 @@ export default function SentinellaConsolePage() {
                 }}
                 onOpenEnroll={() => {
                   if (!operator) {
-                    addToast("SecOps Sign-In Required", "Authenticate as SECOPS_ADMIN to enroll Apple devices.", "info");
+                    addToast("SecOps Sign-In Required", "Authenticate as SECOPS_ADMIN to enroll devices.", "info");
                     setAuthModalOpen(true);
                     return;
                   }

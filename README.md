@@ -1,6 +1,6 @@
-# Sentinella DRM — Zero-Trust FairPlay & Media Security Platform
+# Sentinella DRM — Zero-Trust FairPlay-Style & Media Security Platform
 
-> **High-throughput, hardware-rooted DRM & FairPlay Streaming (FPS) Key Server Module (KSM) platform** engineered with **Java 21 (Virtual Threads)**, **Spring Boot 4**, **BouncyCastle**, **Envoy TLS 1.3 mTLS**, **Redis Lua**, **Apache Cassandra**, **HashiCorp Vault**, **Redpanda/Kafka**, a **Native Apple Swift SDK**, and a **Next.js Role-Based SOC Dashboard**.
+> **Low-latency DRM & FairPlay-style license server** engineered with **Java 21 (Virtual Threads)**, **Spring Boot 4**, **BouncyCastle**, **Envoy TLS 1.3 mTLS**, **Redis Lua**, **Apache Cassandra**, **HashiCorp Vault**, **Redpanda/Kafka**, a **Native Swift SDK (CryptoKit)**, and a **Next.js Role-Based SOC Dashboard**.
 
 ---
 
@@ -8,10 +8,10 @@
 
 ```mermaid
 flowchart LR
-    SWIFT["Apple Client (Swift SDK)<br/>CryptoKit + Secure Enclave"] -->|"TLS 1.3 mTLS + X.509<br/>HMAC-SHA256 + Nonce"| ENVOY["Envoy Proxy Edge"]
+    SWIFT["iOS/macOS/tvOS Client (Swift SDK)<br/>CryptoKit + SecKey"] -->|"TLS 1.3 mTLS + X.509<br/>HMAC-SHA256 + Nonce"| ENVOY["Envoy Proxy Edge"]
     ENVOY --> FILTER["5-Stage Security Filter<br/>(Java 21 + BouncyCastle)"]
     FILTER -->|"Lua Token Bucket<br/>Lua Nonce SET NX + CRL"| REDIS[("Redis 7")]
-    FILTER -->|"FairPlay KSM<br/>AES-256-GCM CKC"| KSM["License & Cert Engine"]
+    FILTER -->|"FairPlay-style<br/>AES-256-GCM CKC"| KSM["License & Cert Engine"]
     KSM <-->|"HKDF Master Seed<br/>Transit KEK"| VAULT["HashiCorp Vault"]
     KSM -->|"Time-Bucketed Sessions<br/>Sharded Audit Events"| CASS[("Apache Cassandra")]
     KSM -->|"Real-Time Events"| KAFKA["Redpanda / Kafka + SSE"]
@@ -28,8 +28,8 @@ flowchart LR
   3. **X.509 & Redis CRL Revocation Check** — validates client certificate serials and blocks revoked devices (`HTTP 403` in `< 0.2 ms`).
   4. **Atomic One-Time Nonce Lock** ([nonce_lock.lua](backend/src/main/resources/lua/nonce_lock.lua)) — `SET NX PX` prevents replay attacks (`HTTP 401`).
   5. **Constant-Time HMAC-SHA256 Verification** ([CryptoService.java](backend/src/main/java/com/sentinella/drm/security/crypto/CryptoService.java)) — `MessageDigest.isEqual` over canonical payload using per-device HKDF-SHA256 keys.
-- **Native Apple Swift Package** ([clients/apple-swift/](clients/apple-swift/)): Implements `CryptoKit` HKDF-SHA256 + HMAC-SHA256 signing matching the Java backend byte-for-byte, plus Secure Enclave ECDSA P-256 key generation (`kSecAttrTokenIDSecureEnclave`).
-- **Dynamic Device Enrollment & Root CA Signing**: BouncyCastle `JcaX509v3CertificateBuilder` issues ECDSA P-256 certificates (`POST /api/v1/devices/enroll`) for newly registered Apple devices.
+- **Native Swift SDK (CryptoKit)** ([clients/apple-swift/](clients/apple-swift/)): Implements `CryptoKit` HKDF-SHA256 + HMAC-SHA256 signing matching the Java backend byte-for-byte, plus Secure Enclave `SecKey` ECDSA P-256 key generation helper.
+- **Dynamic Device Enrollment & Root CA Signing**: BouncyCastle `JcaX509v3CertificateBuilder` issues ECDSA P-256 certificates (`POST /api/v1/devices/enroll`) for newly registered iOS, macOS, and tvOS devices.
 - **Role-Based Access Control (RBAC)**: Signed HS256 JWT separates `ROLE_SECOPS_ADMIN` (`/console` — X.509 enrollment, CRL revocation, Attack Lab) from `ROLE_AUDITOR` (`/auditor` — read-only compliance telemetry & CSV/JSON forensic exports).
 - **Observability & Benchmarking**: Micrometer custom metrics (`/actuator/prometheus`), prebuilt Grafana JSON ([sentinella-drm-dashboard.json](infra/grafana/sentinella-drm-dashboard.json)), Grafana `k6` load suite ([k6-sentinella-benchmark.js](loadtest/k6-sentinella-benchmark.js)), and GitHub Actions CI ([ci.yml](.github/workflows/ci.yml)).
 

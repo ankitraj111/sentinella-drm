@@ -58,7 +58,7 @@ export function EnrollDeviceModal({
                   <Smartphone className="h-5 w-5" />
                 </div>
                 <div>
-                  <h2 className="text-sm font-semibold text-slate-900 dark:text-white">Enroll Apple Device</h2>
+                  <h2 className="text-sm font-semibold text-slate-900 dark:text-white">Enroll Client Device</h2>
                   <p className="text-[11px] text-slate-500 dark:text-slate-400">
                     Issues an ECDSA P-256 X.509 certificate via Sentinella Root CA
                   </p>
@@ -117,7 +117,7 @@ export function EnrollDeviceModal({
                   onChange={(e) => setAttestationLevel(e.target.value)}
                   className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 font-mono text-slate-900 outline-none dark:border-white/10 dark:bg-[#05070C] dark:text-slate-100"
                 >
-                  <option value="SECURE_ENCLAVE">SECURE_ENCLAVE</option>
+                  <option value="SECURE_ENCLAVE">SIMULATED_SECURE_ENCLAVE</option>
                   <option value="FAIRPLAY_HW">FAIRPLAY_HW</option>
                   <option value="APP_ATTEST">APP_ATTEST</option>
                 </select>

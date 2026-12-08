@@ -56,11 +56,11 @@ const STAGES = [
   },
   {
     step: "07",
-    title: "FairPlay KSM",
+    title: "FairPlay-style License",
     detail: "AES-256-GCM CKC Grant",
     tone: "text-emerald-700 dark:text-emerald-300 border-emerald-500/30 bg-emerald-500/10",
-    spec: "Wraps 256-bit Content Encryption Key with BouncyCastle AES-256-GCM, caches token in Redis, logs to Cassandra & Kafka.",
-    sla: "< 1.5 ms",
+    spec: "Wraps 256-bit Content Encryption Key with BouncyCastle AES-256-GCM, caches token in Redis, logs to Cassandra & Kafka (simulated in demo mode).",
+    sla: "~1.6 ms (local)",
   },
 ];
 

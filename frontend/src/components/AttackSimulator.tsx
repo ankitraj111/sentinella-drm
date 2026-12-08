@@ -123,7 +123,7 @@ export function AttackSimulator({
         </div>
         <div className="flex flex-wrap items-center gap-2">
           <select
-            aria-label="Target Apple Device"
+            aria-label="Target Device"
             value={activeDevice}
             onChange={(e) => setSelectedDevice(e.target.value)}
             className="rounded-xl border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-mono text-slate-800 outline-none focus:border-sky-500/50 dark:border-white/10 dark:bg-[#070A11] dark:text-slate-200"

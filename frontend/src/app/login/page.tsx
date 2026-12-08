@@ -91,13 +91,13 @@ export default function SentinellaLoginPage() {
         >
           <div className="inline-flex items-center gap-2 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3 py-1 text-xs font-medium text-emerald-700 dark:text-emerald-300">
             <Sparkles className="h-3.5 w-3.5" />
-            Apple FairPlay &amp; X.509 Certificate Authority
+            FairPlay-Style &amp; X.509 Certificate Authority
           </div>
           <h2 className="text-4xl font-semibold tracking-tight text-slate-900 dark:text-white leading-tight">
-            Cryptographic governance for every Apple device on your edge.
+            Cryptographic governance for iOS, macOS, and tvOS devices.
           </h2>
           <p className="max-w-lg text-sm leading-relaxed text-slate-600 dark:text-slate-400">
-            Authenticate as a SecOps Administrator to issue ECDSA P-256 device certificates, push instant Redis CRL revocations, and inspect real-time FairPlay KSM forensic traces.
+            Authenticate as a SecOps Administrator to issue ECDSA P-256 device certificates, push instant CRL revocations, and inspect FairPlay-style license server forensic traces.
           </p>
 
           <div className="grid grid-cols-2 gap-3 pt-2">

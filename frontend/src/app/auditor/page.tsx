@@ -326,7 +326,7 @@ export default function SentinellaAuditorPage() {
             <CardHeader>
               <div className="flex items-center gap-2">
                 <ShieldCheck className="h-4 w-4 text-emerald-600 dark:text-emerald-400" />
-                <CardTitle>Enrolled Apple Devices (Read-Only)</CardTitle>
+                <CardTitle>Enrolled Devices (Read-Only)</CardTitle>
               </div>
               <Badge variant="neutral">{devices.length} devices</Badge>
             </CardHeader>

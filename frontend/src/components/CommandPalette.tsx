@@ -18,7 +18,7 @@ export interface PaletteAction {
   id: string;
   label: string;
   hint: string;
-  category: "Navigation" | "Simulation" | "Apple Devices";
+  category: "Navigation" | "Simulation" | "Devices";
   run: () => void;
 }
 
@@ -73,7 +73,7 @@ export function CommandPalette({
       {
         id: "nav-devices",
         label: "Go to Device Vault",
-        hint: "Apple X.509 registry & sessions",
+        hint: "X.509 registry & sessions",
         category: "Navigation",
         run: () => onNavigateTab("devices"),
       },
@@ -111,7 +111,7 @@ export function CommandPalette({
       id: `dev-${d.deviceId}`,
       label: `Inspect ${d.deviceId}`,
       hint: `${d.modelIdentifier} · ${d.certSerial} · ${d.status}`,
-      category: "Apple Devices",
+      category: "Devices",
       run: () => onInspectDevice(d),
     }));
 
@@ -165,7 +165,7 @@ export function CommandPalette({
                 type="text"
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
-                placeholder="Type a command, simulation, or Apple device ID..."
+                placeholder="Type a command, simulation, or device ID..."
                 className="flex-1 bg-transparent text-sm text-slate-900 placeholder:text-slate-400 outline-none dark:text-slate-100 dark:placeholder:text-slate-500"
               />
               <kbd className="rounded-md border border-slate-200 bg-slate-100 px-1.5 py-0.5 font-mono text-[10px] text-slate-500 dark:border-white/10 dark:bg-white/5 dark:text-slate-400">

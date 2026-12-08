@@ -48,8 +48,8 @@ const CURL_SNIPPET = `curl -X POST https://drm.sentinella.dev:8443/api/v1/drm/li
   -d '{"contentId":"spatial-hdr-stream-01","drmScheme":"FAIRPLAY_FPS"}'`;
 
 const STACK_LOGOS = [
-  "Apple FairPlay FPS",
-  "Secure Enclave P-256",
+  "FairPlay-style",
+  "Simulated Secure Enclave P-256",
   "Envoy TLS 1.3 mTLS",
   "Java 21 Virtual Threads",
   "BouncyCastle Crypto",
@@ -61,12 +61,12 @@ const STACK_LOGOS = [
 ];
 
 const WATERFALL = [
-  { stage: "01", name: "Redis Lua Token Bucket", time: "0.14 ms", status: "PASS" },
-  { stage: "02", name: "Timestamp Skew Guard (±30s)", time: "0.02 ms", status: "PASS" },
-  { stage: "03", name: "X.509 Chain & Redis CRL", time: "0.11 ms", status: "PASS" },
-  { stage: "04", name: "Atomic Nonce Lock (SET NX)", time: "0.16 ms", status: "PASS" },
-  { stage: "05", name: "Constant-Time HMAC-SHA256", time: "0.28 ms", status: "PASS" },
-  { stage: "06", name: "FairPlay KSM AES-256-GCM", time: "0.95 ms", status: "CKC" },
+  { stage: "01", name: "Redis Lua Token Bucket (Simulated)", time: "~0.14 ms", status: "PASS" },
+  { stage: "02", name: "Timestamp Skew Guard (±30s)", time: "~0.02 ms", status: "PASS" },
+  { stage: "03", name: "X.509 Chain & CRL Check (Local Bench)", time: "0.05 ms", status: "PASS" },
+  { stage: "04", name: "Atomic Nonce Lock (Local Bench)", time: "0.11 ms", status: "PASS" },
+  { stage: "05", name: "Constant-Time HMAC-SHA256", time: "~0.28 ms", status: "PASS" },
+  { stage: "06", name: "FairPlay-style License Server (AES-GCM)", time: "~1.60 ms", status: "CKC" },
 ];
 
 export default function SentinellaLandingPage() {
@@ -144,7 +144,7 @@ export default function SentinellaLandingPage() {
                 Sentinella <span className="text-sky-600 dark:text-sky-400">DRM</span>
               </span>
               <span className="ml-2 hidden rounded-full border border-slate-200 bg-slate-100 px-2 py-0.5 font-mono text-[10px] text-slate-600 dark:border-white/10 dark:bg-white/5 dark:text-slate-400 sm:inline-block">
-                v2.4 Enterprise
+                v1.0 Demo
               </span>
             </div>
           </div>
@@ -195,7 +195,7 @@ export default function SentinellaLandingPage() {
             className="inline-flex items-center gap-2 rounded-full border border-sky-500/30 bg-sky-500/10 px-4 py-1 text-xs font-medium text-sky-700 dark:text-sky-300 shadow-inner"
           >
             <Sparkles className="h-3.5 w-3.5" />
-            Hardware-Rooted DRM Security for Apple FairPlay &amp; Enterprise Media
+            Zero-Trust DRM Security Architecture for FairPlay-Style &amp; Media Streams
           </motion.div>
 
           <motion.h1
@@ -213,7 +213,7 @@ export default function SentinellaLandingPage() {
             transition={{ duration: 0.45, delay: 0.16 }}
             className="mx-auto mt-5 max-w-2xl text-sm leading-relaxed text-slate-600 dark:text-slate-400 sm:text-base"
           >
-            Authenticate every iPhone, Mac, and Apple TV with Envoy TLS 1.3 mTLS, BouncyCastle X.509 &amp; HMAC-SHA256 verification, atomic Redis Lua nonce locking, and Apache Cassandra audit durability.
+            Authenticate iOS, macOS, and tvOS devices with Envoy TLS 1.3 mTLS, BouncyCastle X.509 &amp; HMAC-SHA256 verification, atomic Redis Lua nonce locking, and Apache Cassandra audit schemas (in-memory demo active).
           </motion.p>
 
           <motion.div
@@ -275,7 +275,7 @@ export default function SentinellaLandingPage() {
                         : "text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white"
                     }`}
                   >
-                    <Code2 className="h-3.5 w-3.5" /> Apple Swift SDK
+                    <Code2 className="h-3.5 w-3.5" /> Swift SDK (CryptoKit)
                   </button>
                   <button
                     onClick={() => setCodeTab("curl")}
@@ -318,8 +318,8 @@ export default function SentinellaLandingPage() {
             {/* Right: Live 6-Stage Execution Trace & Output */}
             <div className="p-5 lg:col-span-6 space-y-4 bg-slate-50/70 dark:bg-[#060910]/60">
               <div className="flex items-center justify-between text-xs">
-                <span className="font-semibold text-slate-800 dark:text-slate-200">Real-Time 6-Stage Filter Execution</span>
-                <span className="font-mono text-[11px] text-emerald-600 dark:text-emerald-400">p99 &lt; 2.0 ms</span>
+                <span className="font-semibold text-slate-800 dark:text-slate-200">6-Stage Filter Trace (Simulated / Local Benchmark)</span>
+                <span className="font-mono text-[11px] text-emerald-600 dark:text-emerald-400">local bench</span>
               </div>
 
               <div className="space-y-1.5">
@@ -372,7 +372,7 @@ export default function SentinellaLandingPage() {
                 <pre className="max-h-28 overflow-auto whitespace-pre-wrap break-all text-slate-200">
                   {demoResult
                     ? demoResult.body
-                    : '{"status":"READY","cipherSuite":"AES-256-GCM","attestation":"SECURE_ENCLAVE"}'}
+                    : '{"status":"READY","cipherSuite":"AES-256-GCM","attestation":"SIMULATED_SECURE_ENCLAVE"}'}
                 </pre>
               </div>
             </div>
@@ -462,9 +462,9 @@ export default function SentinellaLandingPage() {
 
             <div id="apple" className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm dark:border-white/[0.08] dark:bg-[#090D16] lg:col-span-4">
               <Fingerprint className="h-5 w-5 text-emerald-600 dark:text-emerald-400" />
-              <h3 className="mt-4 text-lg font-semibold text-slate-900 dark:text-white">Native Apple Swift SDK</h3>
+              <h3 className="mt-4 text-lg font-semibold text-slate-900 dark:text-white">Native Swift SDK (CryptoKit)</h3>
               <p className="mt-1.5 text-xs leading-relaxed text-slate-600 dark:text-slate-400">
-                Includes a verified Swift 5.9+ Package using `CryptoKit` HKDF-SHA256 &amp; Secure Enclave `SecKey` ECDSA P-256 hardware key generation.
+                Includes a Swift 5.9+ Package using `CryptoKit` HKDF-SHA256 &amp; `SecKey` ECDSA P-256 key generation (simulated in browser demo).
               </p>
             </div>
 
@@ -472,7 +472,7 @@ export default function SentinellaLandingPage() {
               <Database className="h-5 w-5 text-sky-600 dark:text-sky-400" />
               <h3 className="mt-4 text-lg font-semibold text-slate-900 dark:text-white">Cassandra + Redis Lua</h3>
               <p className="mt-1.5 text-xs leading-relaxed text-slate-600 dark:text-slate-400">
-                Time-bucketed Cassandra partitions store millions of device sessions and sharded audit logs, paired with sub-millisecond Redis Lua scripts.
+                Time-bucketed Cassandra schemas store device sessions and sharded audit logs, paired with Redis Lua scripts (in-memory fallback active in this demo).
               </p>
             </div>
 
